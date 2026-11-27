@@ -8,4 +8,4 @@ training/
 reports/
 matching_data/
 .env
-*.pyc
+*.pyctraining/

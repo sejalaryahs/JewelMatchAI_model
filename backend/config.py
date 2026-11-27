@@ -43,19 +43,3 @@ IMAGE_SIZE = int(os.getenv("IMAGE_SIZE", "224"))
 EMBEDDING_DIM = int(os.getenv("EMBEDDING_DIM", "512"))
 
 
-# ============================================================
-# DATABASE CONFIGURATION
-# Keep your existing MongoDB settings here for now.
-# ============================================================
-
-# Do not change your existing database configuration,
-# collection names, or GridFS settings during ONNX migration.
-
-
-# ============================================================
-# MATCHING CONFIGURATION
-# Keep your existing matching settings here.
-# ============================================================
-
-# Do not change your existing TOP_K, similarity threshold,
-# or other matching settings until matcher.py is updated.

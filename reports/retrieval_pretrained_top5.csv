@@ -1,0 +1,256 @@
+method,gold_image,rank,prototype_image,cosine_similarity
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\029717c4-410b-42d1-8754-a8e1c7eca24a.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (67).jpg,0.618506
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\029717c4-410b-42d1-8754-a8e1c7eca24a.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (131).jpg,0.614089
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\029717c4-410b-42d1-8754-a8e1c7eca24a.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (62).jpg,0.593057
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\029717c4-410b-42d1-8754-a8e1c7eca24a.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (147).jpg,0.5772
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\029717c4-410b-42d1-8754-a8e1c7eca24a.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (72).jpg,0.571789
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\17a03a605afa6c6bc0bb338f541a6f0a.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (123).jpg,0.361747
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\17a03a605afa6c6bc0bb338f541a6f0a.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (141).jpg,0.358691
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\17a03a605afa6c6bc0bb338f541a6f0a.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\WhatsApp Image 2026-09-11 at 17.04.44.jpg,0.348195
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\17a03a605afa6c6bc0bb338f541a6f0a.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (66).jpg,0.344699
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\17a03a605afa6c6bc0bb338f541a6f0a.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (14).jpg,0.340574
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\2c5d9428-37c9-4513-a92e-ae99ae084b98.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (131).jpg,0.55247
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\2c5d9428-37c9-4513-a92e-ae99ae084b98.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (31).jpg,0.537249
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\2c5d9428-37c9-4513-a92e-ae99ae084b98.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (68).jpg,0.522375
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\2c5d9428-37c9-4513-a92e-ae99ae084b98.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (67).jpg,0.520288
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\2c5d9428-37c9-4513-a92e-ae99ae084b98.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (62).jpg,0.513785
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\38a701396_base_1.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (67).jpg,0.606787
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\38a701396_base_1.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (131).jpg,0.605077
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\38a701396_base_1.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (96).jpg,0.583612
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\38a701396_base_1.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (152).jpg,0.578785
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\38a701396_base_1.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (63).jpg,0.569577
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\3dafe51f63216011c8a6368c34f62dd0.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\WhatsApp Image 2026-09-11 at 17.04.44.jpg,0.510132
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\3dafe51f63216011c8a6368c34f62dd0.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\909.jpg,0.506659
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\3dafe51f63216011c8a6368c34f62dd0.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (141).jpg,0.500173
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\3dafe51f63216011c8a6368c34f62dd0.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (66).jpg,0.495321
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\3dafe51f63216011c8a6368c34f62dd0.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (20).jpg,0.493971
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\4ff4c436-17fb-4855-aeb2-f6aa86fb8084.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\909.jpg,0.695066
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\4ff4c436-17fb-4855-aeb2-f6aa86fb8084.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (18).jpg,0.645015
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\4ff4c436-17fb-4855-aeb2-f6aa86fb8084.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\WhatsApp Image 2026-09-11 at 17.04.40 (1).jpg,0.577089
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\4ff4c436-17fb-4855-aeb2-f6aa86fb8084.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (16).jpg,0.573712
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\4ff4c436-17fb-4855-aeb2-f6aa86fb8084.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (130).jpg,0.568654
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\510689FHAAA00_1.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\WhatsApp Image 2026-09-11 at 17.04.44.jpg,0.517132
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\510689FHAAA00_1.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\WhatsApp Image 2026-09-11 at 17.04.40 (2).jpg,0.494845
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\510689FHAAA00_1.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (141).jpg,0.490167
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\510689FHAAA00_1.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (126).jpg,0.480147
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\510689FHAAA00_1.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (131).jpg,0.478338
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\613rZyonp8L._UL1500_.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (110).jpg,0.592895
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\613rZyonp8L._UL1500_.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (72).jpg,0.552075
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\613rZyonp8L._UL1500_.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\WhatsApp Image 2026-09-11 at 17.04.44.jpg,0.544581
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\613rZyonp8L._UL1500_.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (66).jpg,0.543057
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\613rZyonp8L._UL1500_.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (141).jpg,0.528649
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\6eac3addfc9066c23a4905f299612621.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (72).jpg,0.570326
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\6eac3addfc9066c23a4905f299612621.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\WhatsApp Image 2026-09-11 at 17.04.44.jpg,0.555733
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\6eac3addfc9066c23a4905f299612621.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (66).jpg,0.550935
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\6eac3addfc9066c23a4905f299612621.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (167).jpg,0.537338
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\6eac3addfc9066c23a4905f299612621.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (67).jpg,0.536706
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\BIAR0097R13_YAA18DIG6XXXXXXXX_ABCD00-PICS-00001-1024-64527.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (123).jpg,0.458209
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\BIAR0097R13_YAA18DIG6XXXXXXXX_ABCD00-PICS-00001-1024-64527.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (66).jpg,0.436101
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\BIAR0097R13_YAA18DIG6XXXXXXXX_ABCD00-PICS-00001-1024-64527.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (72).jpg,0.435753
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\BIAR0097R13_YAA18DIG6XXXXXXXX_ABCD00-PICS-00001-1024-64527.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (141).jpg,0.427885
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\BIAR0097R13_YAA18DIG6XXXXXXXX_ABCD00-PICS-00001-1024-64527.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\WhatsApp Image 2026-09-11 at 17.04.44.jpg,0.410902
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\c4a22a94-2c0c-4ead-b7be-59098d63935c.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (105).jpg,0.523354
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\c4a22a94-2c0c-4ead-b7be-59098d63935c.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (179).jpg,0.516967
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\c4a22a94-2c0c-4ead-b7be-59098d63935c.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (149).jpg,0.503097
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\c4a22a94-2c0c-4ead-b7be-59098d63935c.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (184).jpg,0.488382
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\c4a22a94-2c0c-4ead-b7be-59098d63935c.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (127).jpg,0.487852
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\d1a4b8e7f09e3ef69c82da716e613a6a.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (110).jpg,0.47184
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\d1a4b8e7f09e3ef69c82da716e613a6a.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (141).jpg,0.461428
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\d1a4b8e7f09e3ef69c82da716e613a6a.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\WhatsApp Image 2026-09-11 at 17.04.44.jpg,0.44011
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\d1a4b8e7f09e3ef69c82da716e613a6a.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (181).jpg,0.430282
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\d1a4b8e7f09e3ef69c82da716e613a6a.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (103).jpg,0.419821
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\d53c7bc3-baaa-47ec-9277-e1a38dbe9868.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (81).jpg,0.316836
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\d53c7bc3-baaa-47ec-9277-e1a38dbe9868.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (161).jpg,0.29618
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\d53c7bc3-baaa-47ec-9277-e1a38dbe9868.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\WhatsApp Image 2026-09-11 at 17.04.46.jpg,0.293105
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\d53c7bc3-baaa-47ec-9277-e1a38dbe9868.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\WhatsApp Image 2026-09-11 at 17.04.45.jpg,0.278263
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\d53c7bc3-baaa-47ec-9277-e1a38dbe9868.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (93).jpg,0.27449
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\d53c7bc3-baaa-47ec-9277-e1a38dbe986811.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (147).jpg,0.619954
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\d53c7bc3-baaa-47ec-9277-e1a38dbe986811.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\909.jpg,0.592594
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\d53c7bc3-baaa-47ec-9277-e1a38dbe986811.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (16).jpg,0.583678
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\d53c7bc3-baaa-47ec-9277-e1a38dbe986811.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (18).jpg,0.578256
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\d53c7bc3-baaa-47ec-9277-e1a38dbe986811.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (20).jpg,0.578228
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\e52c057d-5567-4ded-9a10-2115dfa2bfac.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (124).jpg,0.666705
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\e52c057d-5567-4ded-9a10-2115dfa2bfac.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (184).jpg,0.647478
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\e52c057d-5567-4ded-9a10-2115dfa2bfac.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (179).jpg,0.605457
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\e52c057d-5567-4ded-9a10-2115dfa2bfac.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (123).jpg,0.6032
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\e52c057d-5567-4ded-9a10-2115dfa2bfac.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (105).jpg,0.602327
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\e800404gg_master.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (18).jpg,0.400011
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\e800404gg_master.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (185).jpg,0.387649
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\e800404gg_master.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (24).jpg,0.365862
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\e800404gg_master.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (16).jpg,0.356381
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\e800404gg_master.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\WhatsApp Image 2026-09-11 at 17.04.44.jpg,0.352037
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\f09bb4c0-64aa-483a-82de-836415088bd5.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (57).jpg,0.52248
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\f09bb4c0-64aa-483a-82de-836415088bd5.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (186).jpg,0.520045
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\f09bb4c0-64aa-483a-82de-836415088bd5.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (149).jpg,0.497198
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\f09bb4c0-64aa-483a-82de-836415088bd5.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (184).jpg,0.492242
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\f09bb4c0-64aa-483a-82de-836415088bd5.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (121).jpg,0.471091
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\f7873ad8-1426-434a-8144-ba647f289e32.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (149).jpg,0.57341
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\f7873ad8-1426-434a-8144-ba647f289e32.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (62).jpg,0.541367
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\f7873ad8-1426-434a-8144-ba647f289e32.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Floral_Gold_Ring_a2800b5f.jpg,0.539398
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\f7873ad8-1426-434a-8144-ba647f289e32.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (136).jpg,0.534646
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\f7873ad8-1426-434a-8144-ba647f289e32.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (85).jpg,0.524613
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\fa0db31a-00dc-4243-b224-4bb299863ba3-800xauto.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (123).jpg,0.603512
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\fa0db31a-00dc-4243-b224-4bb299863ba3-800xauto.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (87).jpg,0.599921
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\fa0db31a-00dc-4243-b224-4bb299863ba3-800xauto.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (168).jpg,0.572309
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\fa0db31a-00dc-4243-b224-4bb299863ba3-800xauto.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (152).jpg,0.555211
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\fa0db31a-00dc-4243-b224-4bb299863ba3-800xauto.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (131).jpg,0.546418
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\gold ring.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (18).jpg,0.524685
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\gold ring.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (37).jpg,0.524356
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\gold ring.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (16).jpg,0.512441
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\gold ring.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (66).jpg,0.497847
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\gold ring.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\WhatsApp Image 2026-09-11 at 17.04.40 (1).jpg,0.493907
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\GR00263___1.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (87).jpg,0.53693
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\GR00263___1.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (131).jpg,0.53267
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\GR00263___1.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (142).jpg,0.515567
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\GR00263___1.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (123).jpg,0.489466
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\GR00263___1.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (96).jpg,0.486733
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\GR01017__1.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (18).jpg,0.525995
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\GR01017__1.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\WhatsApp Image 2026-09-11 at 17.04.44.jpg,0.489579
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\GR01017__1.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (16).jpg,0.46552
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\GR01017__1.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (20).jpg,0.45194
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\GR01017__1.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (126).jpg,0.445958
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\il_1080xN.4664535091_nzli.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (70).jpg,0.510136
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\il_1080xN.4664535091_nzli.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (119).jpg,0.482391
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\il_1080xN.4664535091_nzli.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\9058.jpg,0.456586
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\il_1080xN.4664535091_nzli.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (151).jpg,0.445811
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\il_1080xN.4664535091_nzli.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (144).jpg,0.438738
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\il_1080xN.6504310738_h8vd.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Floral_Gold_Ring_a2800b5f.jpg,0.414634
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\il_1080xN.6504310738_h8vd.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (167).jpg,0.410008
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\il_1080xN.6504310738_h8vd.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (52).jpg,0.406293
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\il_1080xN.6504310738_h8vd.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (72).jpg,0.401583
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\il_1080xN.6504310738_h8vd.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (64).jpg,0.401536
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\il_fullxfull.4640988047_ktwm.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\WhatsApp Image 2026-09-11 at 17.04.44.jpg,0.571483
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\il_fullxfull.4640988047_ktwm.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (70).jpg,0.561591
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\il_fullxfull.4640988047_ktwm.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (119).jpg,0.554705
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\il_fullxfull.4640988047_ktwm.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Floral_Gold_Ring_a2800b5f.jpg,0.552446
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\il_fullxfull.4640988047_ktwm.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (181).jpg,0.525738
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\nzr087.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (123).jpg,0.576858
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\nzr087.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (72).jpg,0.576553
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\nzr087.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (50).jpg,0.556257
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\nzr087.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (66).jpg,0.538568
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\nzr087.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (20).jpg,0.534569
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\O2IP.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (18).jpg,0.479965
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\O2IP.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\909.jpg,0.460699
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\O2IP.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\WhatsApp Image 2026-09-11 at 17.04.44.jpg,0.447569
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\O2IP.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (24).jpg,0.444256
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\O2IP.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (16).jpg,0.43642
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\OIP.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (141).jpg,0.410802
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\OIP.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (119).jpg,0.385938
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\OIP.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\WhatsApp Image 2026-09-11 at 17.04.44.jpg,0.376841
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\OIP.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (110).jpg,0.364454
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\OIP.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (135).jpg,0.352772
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\OIPewtf.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (72).jpg,0.488207
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\OIPewtf.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (123).jpg,0.485471
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\OIPewtf.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (131).jpg,0.467804
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\OIPewtf.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (66).jpg,0.450571
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\OIPewtf.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (87).jpg,0.447831
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\R.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (141).jpg,0.415313
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\R.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\WhatsApp Image 2026-09-11 at 17.04.44.jpg,0.411785
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\R.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (66).jpg,0.398754
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\R.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (37).jpg,0.379326
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\R.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (123).jpg,0.378715
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\rg188434.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (72).jpg,0.542694
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\rg188434.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (66).jpg,0.52293
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\rg188434.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (103).jpg,0.515622
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\rg188434.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (67).jpg,0.512936
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\rg188434.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (50).jpg,0.512023
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\S18WMG38F_P_580.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (142).jpg,0.580853
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\S18WMG38F_P_580.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (131).jpg,0.578203
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\S18WMG38F_P_580.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (123).jpg,0.538369
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\S18WMG38F_P_580.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (87).jpg,0.527486
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\S18WMG38F_P_580.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (72).jpg,0.496354
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\sde325.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (123).jpg,0.421559
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\sde325.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (72).jpg,0.407133
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\sde325.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (14).jpg,0.395194
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\sde325.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (126).jpg,0.391171
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\sde325.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (96).jpg,0.386135
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\SS-PCZR-G7.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (185).jpg,0.347803
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\SS-PCZR-G7.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\WhatsApp Image 2026-09-11 at 17.04.40 (1).jpg,0.343732
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\SS-PCZR-G7.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (62).jpg,0.34218
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\SS-PCZR-G7.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (130).jpg,0.336056
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\SS-PCZR-G7.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (170).jpg,0.330794
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\weddingring.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (131).jpg,0.436135
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\weddingring.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (141).jpg,0.426427
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\weddingring.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (67).jpg,0.412888
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\weddingring.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (96).jpg,0.412564
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\weddingring.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\909.jpg,0.412355
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.38 (1) 334.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Floral_Gold_Ring_a2800b5f.jpg,0.573646
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.38 (1) 334.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (167).jpg,0.561297
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.38 (1) 334.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (138).jpg,0.557039
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.38 (1) 334.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (124).jpg,0.540491
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.38 (1) 334.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (50).jpg,0.535935
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.38 (1).jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (39).jpg,0.574593
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.38 (1).jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (131).jpg,0.569535
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.38 (1).jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (124).jpg,0.551331
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.38 (1).jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (42).jpg,0.543152
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.38 (1).jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (62).jpg,0.542848
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.38.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\WhatsApp Image 2026-09-11 at 17.04.40 (2).jpg,0.702551
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.38.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\9058.jpg,0.633918
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.38.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (86).jpg,0.610419
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.38.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (89).jpg,0.600552
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.38.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\WhatsApp Image 2026-09-11 at 17.04.51 (2).jpg,0.594164
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.39.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\WhatsApp Image 2026-09-11 at 17.04.44.jpg,0.58614
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.39.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (141).jpg,0.576993
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.39.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (181).jpg,0.562416
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.39.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (18).jpg,0.555063
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.39.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (108).jpg,0.542577
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.42.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (149).jpg,0.448478
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.42.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (172).jpg,0.442287
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.42.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (37).jpg,0.440882
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.42.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (138).jpg,0.434465
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.42.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (182).jpg,0.430692
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.43 (1).jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (135).jpg,0.424022
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.43 (1).jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\833.jpg,0.396412
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.43 (1).jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (105).jpg,0.382828
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.43 (1).jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (119).jpg,0.366282
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.43 (1).jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (144).jpg,0.359787
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.43 (2).jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\WhatsApp Image 2026-09-11 at 17.04.44.jpg,0.676412
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.43 (2).jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (131).jpg,0.588514
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.43 (2).jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (42).jpg,0.577573
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.43 (2).jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (147).jpg,0.573286
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.43 (2).jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\909.jpg,0.570636
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.43.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (52).jpg,0.410071
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.43.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (105).jpg,0.400672
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.43.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (179).jpg,0.382914
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.43.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (70).jpg,0.379137
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.43.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (149).jpg,0.377274
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.44.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (167).jpg,0.594084
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.44.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (46).jpg,0.586703
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.44.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (101).jpg,0.575647
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.44.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (120).jpg,0.56307
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.44.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Floral_Gold_Ring_a2800b5f.jpg,0.55936
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.46.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (69).jpg,0.617245
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.46.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (37).jpg,0.615563
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.46.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (62).jpg,0.611409
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.46.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (66).jpg,0.594958
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.46.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (58).jpg,0.58416
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.49.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (18).jpg,0.528858
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.49.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\WhatsApp Image 2026-09-11 at 17.04.44.jpg,0.478276
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.49.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\909.jpg,0.477816
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.49.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (16).jpg,0.474457
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.49.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (20).jpg,0.473157
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.50 (1).jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\WhatsApp Image 2026-09-11 at 17.04.47.jpg,0.54885
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.50 (1).jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\833.jpg,0.451298
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.50 (1).jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (135).jpg,0.432281
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.50 (1).jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (141).jpg,0.415409
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.50 (1).jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (140).jpg,0.40283
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.50.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (119).jpg,0.524699
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.50.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (135).jpg,0.524477
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.50.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (141).jpg,0.502885
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.50.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (72).jpg,0.502418
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.50.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\WhatsApp Image 2026-09-11 at 17.04.44.jpg,0.496796
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.53.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (142).jpg,0.638839
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.53.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (131).jpg,0.635501
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.53.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (152).jpg,0.621865
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.53.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\WhatsApp Image 2026-09-11 at 17.04.44.jpg,0.618732
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.53.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (72).jpg,0.608625
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.54.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (135).jpg,0.449124
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.54.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (66).jpg,0.429107
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.54.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (18).jpg,0.426319
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.54.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\833.jpg,0.421108
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.54.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (184).jpg,0.416175
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.57.jpg,1,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\WhatsApp Image 2026-09-11 at 17.04.44.jpg,0.609141
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.57.jpg,2,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\WhatsApp Image 2026-09-11 at 17.04.40 (2).jpg,0.556853
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.57.jpg,3,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (18).jpg,0.555548
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.57.jpg,4,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (138).jpg,0.550879
+pretrained,E:\sejal\Jewellery_Image_Training\dataset\segmented\gold\WhatsApp Image 2026-09-11 at 17.04.57.jpg,5,E:\sejal\Jewellery_Image_Training\dataset\segmented\prototypes\Prototype_img (126).jpg,0.541707

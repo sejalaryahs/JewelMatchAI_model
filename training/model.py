@@ -2,16 +2,16 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from transformers import AutoModel
+from transformers import Dinov2Model
 
-from config import (
-    DINO_MODEL_NAME,
+from training.config import (
+    MODEL_NAME,
     EMBEDDING_DIM,
     PROJECTION_DIM,
 )
 
 # ============================================================
-# DINOv2 JEWELLERY MODEL
+# JEWELLERY DINOv2 MODEL
 # ============================================================
 
 
@@ -19,123 +19,113 @@ class JewelleryDINOv2(nn.Module):
 
     def __init__(
         self,
+        model_name=MODEL_NAME,
+        projection_dim=PROJECTION_DIM,
         freeze_backbone=True,
     ):
 
         super().__init__()
 
-        # ----------------------------------------------------
-        # LOAD PRETRAINED DINOv2
-        # ----------------------------------------------------
-
         print()
+        print("=" * 60)
 
-        print("=" * 70)
+        print("INITIALIZING JEWELLERY DINOv2")
 
-        print("LOADING PRETRAINED DINOv2")
+        print("=" * 60)
 
-        print("=" * 70)
-
-        print(f"Model: {DINO_MODEL_NAME}")
-
-        self.backbone = AutoModel.from_pretrained(DINO_MODEL_NAME)
+        print("Model:", model_name)
 
         # ----------------------------------------------------
-        # DINOv2 HIDDEN SIZE
+        # PRETRAINED DINOv2
         # ----------------------------------------------------
 
-        backbone_dim = self.backbone.config.hidden_size
+        self.backbone = Dinov2Model.from_pretrained(model_name)
 
-        if backbone_dim != 768:
+        self.embedding_dim = self.backbone.config.hidden_size
 
-            raise RuntimeError(
-                "Unexpected DINOv2 hidden size. " f"Expected 768, got {backbone_dim}."
+        if self.embedding_dim != EMBEDDING_DIM:
+
+            raise ValueError(
+                f"Expected embedding dimension "
+                f"{EMBEDDING_DIM}, but received "
+                f"{self.embedding_dim}"
             )
-
-        # ----------------------------------------------------
-        # EMBEDDING HEAD
-        # ----------------------------------------------------
-
-        self.embedding_head = nn.Sequential(
-            nn.Linear(
-                backbone_dim,
-                EMBEDDING_DIM,
-            ),
-            nn.LayerNorm(EMBEDDING_DIM),
-            nn.GELU(),
-            nn.Dropout(p=0.10),
-            nn.Linear(
-                EMBEDDING_DIM,
-                EMBEDDING_DIM,
-            ),
-        )
-
-        # ----------------------------------------------------
-        # PROJECTION HEAD
-        # ----------------------------------------------------
-
-        self.projection_head = nn.Sequential(
-            nn.Linear(
-                EMBEDDING_DIM,
-                EMBEDDING_DIM,
-            ),
-            nn.GELU(),
-            nn.Linear(
-                EMBEDDING_DIM,
-                PROJECTION_DIM,
-            ),
-        )
 
         # ----------------------------------------------------
         # FREEZE BACKBONE
         # ----------------------------------------------------
 
+        self.freeze_backbone = freeze_backbone
+
         if freeze_backbone:
 
-            self.freeze_backbone()
+            for parameter in self.backbone.parameters():
 
-    # ========================================================
-    # FREEZE DINOv2
-    # ========================================================
+                parameter.requires_grad = False
 
-    def freeze_backbone(self):
+        # ----------------------------------------------------
+        # PROJECTION HEAD
+        # ----------------------------------------------------
 
-        for parameter in self.backbone.parameters():
-
-            parameter.requires_grad = False
-
-    # ========================================================
-    # UNFREEZE FINAL LAYERS
-    # ========================================================
-
-    def unfreeze_last_layers(
-        self,
-        number_of_layers=4,
-    ):
-
-        self.freeze_backbone()
-
-        encoder_layers = self.backbone.encoder.layer
-
-        total_layers = len(encoder_layers)
-
-        start_index = max(
-            0,
-            total_layers - number_of_layers,
+        self.projection = nn.Sequential(
+            nn.Linear(
+                self.embedding_dim,
+                self.embedding_dim,
+            ),
+            nn.GELU(),
+            nn.Linear(
+                self.embedding_dim,
+                projection_dim,
+            ),
         )
 
-        print()
+        # ----------------------------------------------------
+        # DISPLAY
+        # ----------------------------------------------------
 
-        print(f"Unfreezing final " f"{number_of_layers} DINOv2 layers...")
+        print(
+            "Backbone embedding:",
+            self.embedding_dim,
+        )
 
-        for layer in encoder_layers[start_index:]:
+        print(
+            "Projection dimension:",
+            projection_dim,
+        )
 
-            for parameter in layer.parameters():
+        print(
+            "Backbone frozen:",
+            freeze_backbone,
+        )
 
-                parameter.requires_grad = True
+        print("=" * 60)
 
     # ========================================================
-    # FORWARD
+    # BACKBONE FEATURES
+    # ========================================================
+
+    def extract_features(
+        self,
+        pixel_values,
+    ):
+
+        if self.freeze_backbone:
+
+            with torch.no_grad():
+
+                outputs = self.backbone(pixel_values=pixel_values)
+
+        else:
+
+            outputs = self.backbone(pixel_values=pixel_values)
+
+        # CLS token.
+        features = outputs.last_hidden_state[:, 0]
+
+        return features
+
+    # ========================================================
+    # EMBEDDINGS
     # ========================================================
 
     def forward(
@@ -143,60 +133,93 @@ class JewelleryDINOv2(nn.Module):
         pixel_values,
     ):
 
-        outputs = self.backbone(pixel_values=pixel_values)
+        # Extract DINOv2 features.
+        features = self.extract_features(pixel_values)
 
-        # ----------------------------------------------------
-        # CLS TOKEN
-        # ----------------------------------------------------
+        # Project features.
+        embeddings = self.projection(features)
 
-        cls_token = outputs.last_hidden_state[:, 0, :]
-
-        # ----------------------------------------------------
-        # EMBEDDING
-        # ----------------------------------------------------
-
-        embedding = self.embedding_head(cls_token)
-
-        embedding = F.normalize(
-            embedding,
+        # Normalize embeddings.
+        embeddings = F.normalize(
+            embeddings,
+            p=2,
             dim=1,
         )
 
-        # ----------------------------------------------------
-        # PROJECTION
-        # ----------------------------------------------------
-
-        projection = self.projection_head(embedding)
-
-        projection = F.normalize(
-            projection,
-            dim=1,
-        )
-
-        return (
-            embedding,
-            projection,
-        )
+        return embeddings
 
     # ========================================================
-    # EMBEDDING ONLY
+    # FEATURE EXTRACTION WITHOUT PROJECTION
     # ========================================================
 
-    @torch.no_grad()
-    def get_embedding(
+    def forward_features(
         self,
         pixel_values,
     ):
 
-        outputs = self.backbone(pixel_values=pixel_values)
+        features = self.extract_features(pixel_values)
 
-        cls_token = outputs.last_hidden_state[:, 0, :]
-
-        embedding = self.embedding_head(cls_token)
-
-        embedding = F.normalize(
-            embedding,
+        return F.normalize(
+            features,
+            p=2,
             dim=1,
         )
 
-        return embedding
+
+# ============================================================
+# TEST MODEL
+# ============================================================
+
+if __name__ == "__main__":
+
+    from training.config import DEVICE
+
+    print()
+
+    print("Loading pretrained DINOv2...")
+
+    model = JewelleryDINOv2(freeze_backbone=True)
+
+    model = model.to(DEVICE)
+
+    model.eval()
+
+    # Dummy image.
+    dummy_image = torch.randn(
+        1,
+        3,
+        224,
+        224,
+    ).to(DEVICE)
+
+    print()
+
+    print("Testing model...")
+
+    with torch.no_grad():
+
+        embeddings = model(dummy_image)
+
+    print()
+
+    print(
+        "Input shape:",
+        dummy_image.shape,
+    )
+
+    print(
+        "Embedding shape:",
+        embeddings.shape,
+    )
+
+    print(
+        "Embedding norm:",
+        embeddings.norm(
+            p=2,
+            dim=1,
+        ),
+    )
+
+    print()
+
+    print("Model test completed.")

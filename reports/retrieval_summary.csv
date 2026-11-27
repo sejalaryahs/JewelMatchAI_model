@@ -1,0 +1,3 @@
+method,gold_image_count,prototype_image_count,mean_top1_similarity,mean_all_similarity
+pretrained,51,207,0.526905,0.320182
+trained,51,207,0.296255,-0.006191

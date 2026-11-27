@@ -8,6 +8,5 @@ torch
 torchvision
 transformers
 onnxruntime
-pymongo
 pillow
 scikit-learn

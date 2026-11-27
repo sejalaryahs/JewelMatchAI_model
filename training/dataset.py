@@ -1,114 +1,150 @@
-# ============================================================
-# JEWELLERY DATASET
-# ============================================================
-#
-# Unpaired / self-supervised jewellery dataset.
-#
-# Important:
-#   - Gold and Prototype images are NOT artificially paired.
-#   - Two augmented views of the SAME image form the positive
-#     pair.
-#   - Gold and Prototype remain separate domains.
-#
-# ============================================================
-
 from pathlib import Path
 
-from PIL import Image
+import torch
+from PIL import Image, ImageOps
 from torch.utils.data import Dataset
 
-IMAGE_EXTENSIONS = {
-    ".jpg",
-    ".jpeg",
-    ".png",
-    ".webp",
-    ".bmp",
-}
+from training.config import (
+    GOLD_SEGMENTED_DIR,
+    PROTOTYPE_SEGMENTED_DIR,
+    IMAGE_EXTENSIONS,
+)
+
+from training.augmentations import TwoViewTransform
+
+# ============================================================
+# DATASET
+# ============================================================
 
 
 class JewelleryDataset(Dataset):
 
     def __init__(
         self,
-        root_dir,
-        transform,
-        image_paths=None,
+        transform=None,
     ):
 
-        self.root_dir = Path(root_dir)
+        self.transform = transform if transform is not None else TwoViewTransform()
 
-        self.transform = transform
+        self.samples = []
 
-        # ----------------------------------------------------
-        # If paths were supplied by train.py, use them.
-        # Otherwise discover all images.
-        # ----------------------------------------------------
-
-        if image_paths is not None:
-
-            self.image_paths = image_paths
-
-        else:
-
-            self.image_paths = []
-
-            gold_dir = self.root_dir / "gold"
-
-            prototype_dir = self.root_dir / "prototypes"
-
-            self._add_images(gold_dir, "gold")
-
-            self._add_images(prototype_dir, "prototype")
-
-        self.image_paths.sort(key=lambda item: str(item[0]).lower())
-
-        if not self.image_paths:
-
-            raise RuntimeError("No jewellery images found in:\n" f"{self.root_dir}")
-
-        gold_count = sum(1 for _, domain in self.image_paths if domain == "gold")
-
-        prototype_count = sum(
-            1 for _, domain in self.image_paths if domain == "prototype"
-        )
-
-        print("=" * 70)
-        print("JEWELLERY DATASET")
-        print("=" * 70)
-
-        print(f"Gold images:       {gold_count}")
-
-        print(f"Prototype images:  {prototype_count}")
-
-        print(f"Total images:      {len(self.image_paths)}")
+        self._load_samples()
 
     # ========================================================
-    # ADD IMAGES
+    # FIND IMAGES
     # ========================================================
 
-    def _add_images(
-        self,
-        directory,
-        domain,
-    ):
+    @staticmethod
+    def find_images(directory: Path) -> list[Path]:
+
+        directory = Path(directory)
 
         if not directory.exists():
 
-            print(f"[WARNING] Directory does not exist:\n" f"{directory}")
+            return []
 
-            return
+        images = []
 
-        files = [
-            path
-            for path in directory.rglob("*")
-            if (path.is_file() and path.suffix.lower() in IMAGE_EXTENSIONS)
-        ]
+        for path in directory.rglob("*"):
 
-        print(f"{domain}: {len(files)} images found")
+            if not path.is_file():
 
-        for path in files:
+                continue
 
-            self.image_paths.append((path, domain))
+            if path.suffix.lower() not in IMAGE_EXTENSIONS:
+
+                continue
+
+            images.append(path)
+
+        return sorted(images)
+
+    # ========================================================
+    # LOAD DATASET
+    # ========================================================
+
+    def _load_samples(self):
+
+        # Load segmented gold images.
+        gold_images = self.find_images(GOLD_SEGMENTED_DIR)
+
+        # Load segmented prototype images.
+        prototype_images = self.find_images(PROTOTYPE_SEGMENTED_DIR)
+
+        # Both domains must contain images.
+        if not gold_images:
+
+            raise FileNotFoundError(
+                "No segmented gold images found.\n"
+                f"Directory: {GOLD_SEGMENTED_DIR}\n"
+                "Run the dataset segmentation script first."
+            )
+
+        if not prototype_images:
+
+            raise FileNotFoundError(
+                "No segmented prototype images found.\n"
+                f"Directory: {PROTOTYPE_SEGMENTED_DIR}\n"
+                "Run the dataset segmentation script first."
+            )
+
+        # Add gold images.
+        for path in gold_images:
+
+            self.samples.append(
+                {
+                    "path": path,
+                    "domain": 0,
+                }
+            )
+
+        # Add prototype images.
+        for path in prototype_images:
+
+            self.samples.append(
+                {
+                    "path": path,
+                    "domain": 1,
+                }
+            )
+
+        # Display dataset information.
+        print()
+
+        print("=" * 60)
+
+        print("JEWELLERY DATASET")
+
+        print("=" * 60)
+
+        print("Image source: Segmented")
+
+        print(
+            "Gold directory:",
+            GOLD_SEGMENTED_DIR,
+        )
+
+        print(
+            "Prototype directory:",
+            PROTOTYPE_SEGMENTED_DIR,
+        )
+
+        print(
+            "Gold images:",
+            len(gold_images),
+        )
+
+        print(
+            "Prototype images:",
+            len(prototype_images),
+        )
+
+        print(
+            "Total images:",
+            len(self.samples),
+        )
+
+        print("=" * 60)
 
     # ========================================================
     # LENGTH
@@ -116,7 +152,7 @@ class JewelleryDataset(Dataset):
 
     def __len__(self):
 
-        return len(self.image_paths)
+        return len(self.samples)
 
     # ========================================================
     # GET ITEM
@@ -124,29 +160,104 @@ class JewelleryDataset(Dataset):
 
     def __getitem__(self, index):
 
-        image_path, domain = self.image_paths[index]
+        sample = self.samples[index]
+
+        image_path = sample["path"]
+
+        domain = sample["domain"]
 
         try:
 
-            image = Image.open(image_path).convert("RGB")
+            with Image.open(image_path) as image:
 
-        except Exception as exc:
+                # Apply EXIF orientation.
+                image = ImageOps.exif_transpose(image)
 
-            raise RuntimeError(f"Could not load image:\n" f"{image_path}") from exc
+                # Convert to RGB.
+                image = image.convert("RGB")
 
-        # ----------------------------------------------------
-        # Two different augmentations of the SAME image.
-        #
-        # This is our positive pair.
-        # ----------------------------------------------------
+                # Keep image independent of file handle.
+                image = image.copy()
 
-        view_1 = self.transform(image)
+        except Exception as error:
 
-        view_2 = self.transform(image)
+            raise RuntimeError(f"Could not read image: {image_path}") from error
+
+        # Generate two independently augmented views.
+        view1, view2 = self.transform(image)
 
         return {
-            "view1": view_1,
-            "view2": view_2,
+            "view1": view1,
+            "view2": view2,
+            "domain": torch.tensor(
+                domain,
+                dtype=torch.long,
+            ),
             "path": str(image_path),
-            "domain": domain,
         }
+
+
+# ============================================================
+# TEST DATASET
+# ============================================================
+
+if __name__ == "__main__":
+
+    print()
+    print("Testing Jewellery Dataset")
+    print("=" * 60)
+
+    dataset = JewelleryDataset()
+
+    print()
+
+    print(
+        "Dataset length:",
+        len(dataset),
+    )
+
+    if len(dataset) > 0:
+
+        sample = dataset[0]
+
+        print()
+
+        print(
+            "First image:",
+            sample["path"],
+        )
+
+        print(
+            "View 1 shape:",
+            sample["view1"].shape,
+        )
+
+        print(
+            "View 2 shape:",
+            sample["view2"].shape,
+        )
+
+        print(
+            "View 1 dtype:",
+            sample["view1"].dtype,
+        )
+
+        print(
+            "View 2 dtype:",
+            sample["view2"].dtype,
+        )
+
+        print(
+            "Domain:",
+            sample["domain"].item(),
+        )
+
+        print()
+
+        print("Dataset test completed successfully.")
+
+    else:
+
+        print()
+
+        print("ERROR: Dataset contains no images.")

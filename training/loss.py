@@ -1,172 +1,188 @@
-import torch
+from typing import Tuple
 
+import torch
+import torch.nn as nn
 import torch.nn.functional as F
 
-# ============================================================
-# NT-XENT / CONTRASTIVE LOSS
-# ============================================================
 
+class JewelleryContrastiveLoss(nn.Module):
+    """
+    NT-Xent contrastive loss for jewellery image representation learning.
 
-def nt_xent_loss(
-    z1,
-    z2,
-    temperature=0.07,
-):
+    Input:
+        view1_embeddings: embeddings from the first augmented view.
+        view2_embeddings: embeddings from the second augmented view.
 
-    # --------------------------------------------------------
-    # NORMALIZE
-    # --------------------------------------------------------
+    Both embedding tensors must have shape:
+        (batch_size, embedding_dim)
 
-    z1 = F.normalize(
-        z1,
-        dim=1,
-    )
+    The two views of the same image are treated as positive pairs.
+    Other images in the batch are treated as negative pairs.
+    """
 
-    z2 = F.normalize(
-        z2,
-        dim=1,
-    )
+    def __init__(self, temperature: float = 0.07):
+        super().__init__()
 
-    batch_size = z1.shape[0]
+        if temperature <= 0:
+            raise ValueError("Temperature must be greater than zero.")
 
-    # --------------------------------------------------------
-    # COMBINE VIEWS
-    # --------------------------------------------------------
+        self.temperature = temperature
 
-    representations = torch.cat(
-        [
-            z1,
-            z2,
-        ],
-        dim=0,
-    )
+    def forward(
+        self,
+        view1_embeddings: torch.Tensor,
+        view2_embeddings: torch.Tensor,
+    ) -> torch.Tensor:
 
-    # --------------------------------------------------------
-    # SIMILARITY
-    # --------------------------------------------------------
+        if view1_embeddings.ndim != 2:
+            raise ValueError(
+                "view1_embeddings must have shape " "(batch_size, embedding_dim)."
+            )
 
-    similarity_matrix = torch.matmul(
-        representations,
-        representations.T,
-    )
+        if view2_embeddings.ndim != 2:
+            raise ValueError(
+                "view2_embeddings must have shape " "(batch_size, embedding_dim)."
+            )
 
-    similarity_matrix = similarity_matrix / temperature
+        if view1_embeddings.shape != view2_embeddings.shape:
+            raise ValueError("Both embedding tensors must have the same shape.")
 
-    total_samples = 2 * batch_size
+        batch_size = view1_embeddings.shape[0]
 
-    # --------------------------------------------------------
-    # REMOVE SELF-SIMILARITY
-    # --------------------------------------------------------
+        if batch_size < 2:
+            raise ValueError("Contrastive loss requires a batch size of at least 2.")
 
-    self_mask = torch.eye(
-        total_samples,
-        device=z1.device,
-        dtype=torch.bool,
-    )
-
-    similarity_matrix = similarity_matrix.masked_fill(
-        self_mask,
-        -float("inf"),
-    )
-
-    # --------------------------------------------------------
-    # POSITIVE PAIRS
-    # --------------------------------------------------------
-
-    positive_indices = (
-        torch.arange(
-            total_samples,
-            device=z1.device,
+        # Normalize embeddings to unit length.
+        view1_embeddings = F.normalize(
+            view1_embeddings,
+            p=2,
+            dim=1,
         )
-        + batch_size
-    ) % total_samples
 
-    positive_similarity = similarity_matrix[
-        torch.arange(
-            total_samples,
-            device=z1.device,
-        ),
-        positive_indices,
-    ]
+        view2_embeddings = F.normalize(
+            view2_embeddings,
+            p=2,
+            dim=1,
+        )
 
-    # --------------------------------------------------------
-    # NEGATIVE MASK
-    # --------------------------------------------------------
+        # Combine both views.
+        embeddings = torch.cat(
+            [
+                view1_embeddings,
+                view2_embeddings,
+            ],
+            dim=0,
+        )
 
-    negative_mask = torch.ones(
-        (
-            total_samples,
-            total_samples,
-        ),
-        device=z1.device,
-        dtype=torch.bool,
+        # Calculate cosine similarity between all embeddings.
+        similarity_matrix = torch.matmul(
+            embeddings,
+            embeddings.T,
+        )
+
+        # Apply temperature scaling.
+        similarity_matrix = similarity_matrix / self.temperature
+
+        # Remove self-similarity from the matrix.
+        self_mask = torch.eye(
+            2 * batch_size,
+            device=embeddings.device,
+            dtype=torch.bool,
+        )
+
+        similarity_matrix = similarity_matrix.masked_fill(
+            self_mask,
+            float("-inf"),
+        )
+
+        # Positive pairs:
+        # view1[i] matches view2[i].
+        labels = torch.cat(
+            [
+                torch.arange(
+                    batch_size,
+                    2 * batch_size,
+                    device=embeddings.device,
+                ),
+                torch.arange(
+                    batch_size,
+                    device=embeddings.device,
+                ),
+            ],
+            dim=0,
+        )
+
+        # Cross-entropy encourages each embedding to identify
+        # its corresponding positive view.
+        loss = F.cross_entropy(
+            similarity_matrix,
+            labels,
+        )
+
+        return loss
+
+
+def calculate_loss(
+    view1_embeddings: torch.Tensor,
+    view2_embeddings: torch.Tensor,
+    temperature: float = 0.07,
+) -> torch.Tensor:
+    """
+    Convenience function for calculating contrastive loss.
+    """
+
+    criterion = JewelleryContrastiveLoss(
+        temperature=temperature,
     )
 
-    negative_mask = negative_mask & ~self_mask
-
-    # --------------------------------------------------------
-    # REMOVE POSITIVE FROM NEGATIVES
-    # --------------------------------------------------------
-
-    positive_mask = torch.zeros(
-        (
-            total_samples,
-            total_samples,
-        ),
-        device=z1.device,
-        dtype=torch.bool,
+    return criterion(
+        view1_embeddings,
+        view2_embeddings,
     )
 
-    row_indices = torch.arange(
-        total_samples,
-        device=z1.device,
+
+if __name__ == "__main__":
+
+    print("=" * 60)
+    print("TESTING JEWELLERY CONTRASTIVE LOSS")
+    print("=" * 60)
+
+    batch_size = 4
+    embedding_dim = 512
+
+    # Create sample embeddings.
+    view1 = torch.randn(
+        batch_size,
+        embedding_dim,
+        requires_grad=True,
     )
 
-    positive_mask[
-        row_indices,
-        positive_indices,
-    ] = True
-
-    negative_mask = negative_mask & ~positive_mask
-
-    # --------------------------------------------------------
-    # GET NEGATIVES
-    # --------------------------------------------------------
-
-    negatives = similarity_matrix[negative_mask].view(
-        total_samples,
-        total_samples - 2,
+    view2 = torch.randn(
+        batch_size,
+        embedding_dim,
+        requires_grad=True,
     )
 
-    # --------------------------------------------------------
-    # LOGITS
-    # --------------------------------------------------------
-
-    logits = torch.cat(
-        [
-            positive_similarity.unsqueeze(1),
-            negatives,
-        ],
-        dim=1,
+    # Initialize loss.
+    criterion = JewelleryContrastiveLoss(
+        temperature=0.07,
     )
 
-    # --------------------------------------------------------
-    # LABEL
-    # --------------------------------------------------------
-
-    labels = torch.zeros(
-        total_samples,
-        dtype=torch.long,
-        device=z1.device,
+    # Calculate loss.
+    loss = criterion(
+        view1,
+        view2,
     )
 
-    # --------------------------------------------------------
-    # CROSS ENTROPY
-    # --------------------------------------------------------
+    print(f"View 1 shape: {view1.shape}")
+    print(f"View 2 shape: {view2.shape}")
+    print(f"Loss value: {loss.item():.6f}")
 
-    loss = F.cross_entropy(
-        logits,
-        labels,
-    )
+    # Test backpropagation.
+    loss.backward()
 
-    return loss
+    print(f"View 1 gradients: {view1.grad is not None}")
+    print(f"View 2 gradients: {view2.grad is not None}")
+
+    print()
+    print("Loss test completed successfully.")

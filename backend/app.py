@@ -1,17 +1,25 @@
+import logging
+import os
 import tempfile
+
 from pathlib import Path
 
-from flask import Flask, jsonify, request
+from flask import (
+    Flask,
+    jsonify,
+    request,
+)
 from flask_cors import CORS
+from PIL import Image, ImageOps
 
-from PIL import Image, ImageOps, UnidentifiedImageError
-
-from backend.config import EMBEDDING_DIM
 from backend.matching_service import JewelleryMatchingService
 
-# ============================================================
-# FLASK APP
-# ============================================================
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(message)s",
+)
+
+logger = logging.getLogger(__name__)
 
 app = Flask(__name__)
 
@@ -19,82 +27,26 @@ CORS(app)
 
 app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
 
-
-# ============================================================
-# MODEL CONFIGURATION
-# ============================================================
-
-MODEL_VERSION = "jewellery_model3_onnx_v1"
-
-EMBEDDING_DIMENSION = EMBEDDING_DIM
-
 TOP_K = 12
-
-DEFAULT_QUERY_TYPE = "gold"
 
 SUPPORTED_QUERY_TYPES = {
     "gold",
     "prototype",
+    "all",
 }
-
-
-# ============================================================
-# MATCHING SERVICE
-# ============================================================
 
 matching_service = None
 
 
-def initialize_matching_service():
+def initialize_service():
 
     global matching_service
 
-    print()
-    print("=" * 70)
-    print("JEWELLERY MODEL 3 API")
-    print("=" * 70)
+    if matching_service is None:
+        logger.info("Loading Matching Service")
+        matching_service = JewelleryMatchingService()
 
-    matching_service = JewelleryMatchingService()
-
-    print()
-    print("Matching service initialized successfully.")
-    print("Runtime: ONNX Runtime")
-    print("Embedding dimension:", EMBEDDING_DIMENSION)
-    print("Number of results:", TOP_K)
-    print("Default query type:", DEFAULT_QUERY_TYPE)
-    print("Matching mode: Bidirectional")
-
-    print("=" * 70)
-
-
-# ============================================================
-# JSON SERIALIZATION
-# ============================================================
-
-
-def make_json_safe(value):
-
-    if isinstance(value, dict):
-
-        return {str(key): make_json_safe(item) for key, item in value.items()}
-
-    if isinstance(value, (list, tuple)):
-
-        return [make_json_safe(item) for item in value]
-
-    if value is None or isinstance(
-        value,
-        (str, int, float, bool),
-    ):
-
-        return value
-
-    return str(value)
-
-
-# ============================================================
-# HEALTH CHECK
-# ============================================================
+    return matching_service
 
 
 @app.route("/", methods=["GET"])
@@ -103,29 +55,25 @@ def home():
     return jsonify(
         {
             "success": True,
-            "message": "Jewellery Model 3 API",
+            "service": "Jewellery Matching API",
             "status": "running",
-            "model": MODEL_VERSION,
+            "model": "jewellery_model3_onnx_v1",
             "runtime": "ONNX Runtime",
-            "embedding_dimension": EMBEDDING_DIMENSION,
+            "embedding_dimension": 512,
             "top_k": TOP_K,
-            "default_query_type": DEFAULT_QUERY_TYPE,
-            "matching_mode": "Bidirectional",
-            "supported_directions": [
-                "Gold -> Prototype",
-                "Prototype -> Gold",
-            ],
-            "matching_service": (
-                "initialized" if matching_service is not None else "not initialized"
-            ),
             "database": "Supabase",
+            "supported_query_types": [
+                "gold",
+                "prototype",
+                "all",
+            ],
+            "matching_directions": {
+                "gold": "Gold query -> Prototype results",
+                "prototype": "Prototype query -> Gold results",
+                "all": "Gold and Prototype results",
+            },
         }
     )
-
-
-# ============================================================
-# MATCH JEWELLERY
-# ============================================================
 
 
 @app.route("/api/match", methods=["POST"])
@@ -133,33 +81,15 @@ def match_jewellery():
 
     try:
 
-        # ----------------------------------------------------
-        # CHECK MATCHING SERVICE
-        # ----------------------------------------------------
-
         if matching_service is None:
-
-            return (
-                jsonify(
-                    {
-                        "success": False,
-                        "error": "Matching service is not initialized.",
-                    }
-                ),
-                500,
-            )
-
-        # ----------------------------------------------------
-        # CHECK IMAGE UPLOAD
-        # ----------------------------------------------------
+            initialize_service()
 
         if "image" not in request.files:
-
             return (
                 jsonify(
                     {
                         "success": False,
-                        "error": "Please upload a jewellery image.",
+                        "message": "No image was uploaded.",
                     }
                 ),
                 400,
@@ -167,250 +97,159 @@ def match_jewellery():
 
         uploaded_file = request.files["image"]
 
-        if not uploaded_file.filename:
-
+        if not uploaded_file or not uploaded_file.filename:
             return (
                 jsonify(
                     {
                         "success": False,
-                        "error": "No image selected.",
+                        "message": "Please select an image.",
                     }
                 ),
                 400,
             )
 
-        # ----------------------------------------------------
-        # GET QUERY TYPE
-        #
-        # Gold is the default for the current testing frontend.
-        # ----------------------------------------------------
-
         query_type = (
             request.form.get(
                 "query_type",
-                DEFAULT_QUERY_TYPE,
+                "gold",
             )
             .strip()
             .lower()
         )
 
-        if not query_type:
-
-            query_type = DEFAULT_QUERY_TYPE
-
         if query_type not in SUPPORTED_QUERY_TYPES:
-
             return (
                 jsonify(
                     {
                         "success": False,
-                        "error": ("Invalid query_type. " "Use 'gold' or 'prototype'."),
-                        "supported_types": [
-                            "gold",
-                            "prototype",
-                        ],
+                        "message": (
+                            "Invalid query_type. " "Use gold, prototype or all."
+                        ),
                     }
                 ),
                 400,
             )
 
-        # ----------------------------------------------------
-        # DETERMINE TARGET TYPE
-        # ----------------------------------------------------
+        with tempfile.TemporaryDirectory() as temp_dir:
 
-        if query_type == "gold":
+            image_path = Path(temp_dir) / "query.jpg"
 
-            target_type = "prototype"
-            target_collection = "Prototype"
+            try:
 
-        else:
+                image = Image.open(uploaded_file.stream)
 
-            target_type = "gold"
-            target_collection = "Gold"
+                image = ImageOps.exif_transpose(image)
+                image = image.convert("RGB")
 
-        # ----------------------------------------------------
-        # VALIDATE IMAGE
-        # ----------------------------------------------------
+                image.save(
+                    image_path,
+                    format="JPEG",
+                    quality=95,
+                )
 
-        try:
+            except Exception as error:
 
-            image = Image.open(uploaded_file.stream)
+                logger.exception("Invalid uploaded image")
 
-            image.load()
-
-            image = ImageOps.exif_transpose(image)
-
-            image = image.convert("RGB")
-
-        except (
-            UnidentifiedImageError,
-            OSError,
-            ValueError,
-        ):
-
-            return (
-                jsonify(
-                    {
-                        "success": False,
-                        "error": "Invalid image file.",
-                    }
-                ),
-                400,
-            )
-
-        # ----------------------------------------------------
-        # SAVE TEMPORARY QUERY IMAGE
-        # ----------------------------------------------------
-
-        with tempfile.TemporaryDirectory(prefix="jewellery_query_") as temp_dir:
-
-            image_path = Path(temp_dir) / "query_image.jpg"
-
-            image.save(
-                image_path,
-                format="JPEG",
-                quality=95,
-            )
-
-            # ------------------------------------------------
-            # MATCH USING ONNX MODEL AND SUPABASE EMBEDDINGS
-            # ------------------------------------------------
+                return (
+                    jsonify(
+                        {
+                            "success": False,
+                            "message": "The uploaded file is not a valid image.",
+                            "error": str(error),
+                        }
+                    ),
+                    400,
+                )
 
             results = matching_service.match_image(
-                image_path=image_path,
+                image_path=str(image_path),
                 query_type=query_type,
                 top_k=TOP_K,
             )
 
-        # ----------------------------------------------------
-        # FORMAT RESULTS
-        # ----------------------------------------------------
-
-        formatted_results = []
-
-        for result in results:
-
-            result = make_json_safe(result)
-
-            jewellery_id = result.get("id")
-
-            name = result.get(
-                "name",
-                "Jewellery",
-            )
-
-            design_code = result.get(
-                "design_code",
-            )
-
-            collection = result.get(
-                "collection",
-            )
-
-            jewellery_type = result.get(
-                "type",
-            )
-
-            description = result.get(
-                "description",
-            )
-
-            # ------------------------------------------------
-            # SUPABASE IMAGE
-            # ------------------------------------------------
-
-            image_url = result.get(
-                "image_url",
-            )
-
-            image_path = result.get(
-                "image_path",
-            )
-
-            # ------------------------------------------------
-            # SIMILARITY
-            # ------------------------------------------------
-
-            similarity = float(
-                result.get(
-                    "similarity",
-                    0.0,
-                )
-            )
-
-            # ------------------------------------------------
-            # RESULT OBJECT
-            # ------------------------------------------------
-
-            formatted_results.append(
+        return (
+            jsonify(
                 {
-                    "id": str(jewellery_id if jewellery_id is not None else ""),
-                    "name": name,
-                    "design_code": design_code,
-                    "collection": collection,
-                    "type": jewellery_type,
-                    "description": description,
-                    "image": image_url,
-                    "image_url": image_url,
-                    "image_path": image_path,
-                    "similarity": similarity,
-                    "similarity_percentage": round(
-                        similarity * 100,
-                        2,
-                    ),
+                    "success": True,
+                    "query_type": query_type,
+                    "total_results": len(results),
+                    "results": results,
                 }
-            )
+            ),
+            200,
+        )
 
-        # ----------------------------------------------------
-        # RESPONSE
-        # ----------------------------------------------------
-
-        response_data = {
-            "success": True,
-            "query_type": query_type,
-            "target_type": target_type,
-            "collection": target_collection,
-            "embedding_model": MODEL_VERSION,
-            "embedding_dimension": EMBEDDING_DIMENSION,
-            "runtime": "ONNX Runtime",
-            "database": "Supabase",
-            "requested_results": TOP_K,
-            "count": len(formatted_results),
-            "results": formatted_results,
-        }
-
-        return jsonify(make_json_safe(response_data))
-
-    except Exception:
-
-        app.logger.exception("Jewellery matching failed")
+    except ValueError as error:
 
         return (
             jsonify(
                 {
                     "success": False,
-                    "error": "Jewellery matching failed.",
+                    "message": str(error),
+                }
+            ),
+            400,
+        )
+
+    except Exception as error:
+
+        logger.exception("Matching request failed")
+
+        return (
+            jsonify(
+                {
+                    "success": False,
+                    "message": "An error occurred while matching jewellery.",
+                    "error": str(error),
                 }
             ),
             500,
         )
 
 
-# ============================================================
-# START SERVER
-# ============================================================
+@app.errorhandler(413)
+def file_too_large(error):
+
+    return (
+        jsonify(
+            {
+                "success": False,
+                "message": "Image size exceeds the 10 MB limit.",
+            }
+        ),
+        413,
+    )
+
+
+@app.route("/health", methods=["GET"])
+def health():
+
+    return (
+        jsonify(
+            {
+                "success": True,
+                "status": "healthy",
+                "service": "matching-api",
+            }
+        ),
+        200,
+    )
+
 
 if __name__ == "__main__":
 
-    print()
-    print("=" * 70)
-    print("JEWELLERY MODEL 3 BACKEND")
-    print("=" * 70)
+    port = int(os.getenv("MATCHING_API_PORT", "5002"))
 
-    initialize_matching_service()
+    initialize_service()
+
+    logger.info(
+        "Starting Jewellery Matching API on port %s",
+        port,
+    )
 
     app.run(
         host="0.0.0.0",
-        port=5002,
+        port=port,
         debug=False,
     )
